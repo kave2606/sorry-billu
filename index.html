@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>I'm Sorry Bilal 🤍</title>
 
 <style>
@@ -17,6 +17,7 @@ html, body{
   touch-action:manipulation;
 }
 
+/* FLEX CENTER */
 body{
   display:flex;
   justify-content:center;
@@ -25,6 +26,7 @@ body{
   position:relative;
 }
 
+/* FLOATING HEARTS */
 .hearts{
   position:absolute;
   width:100%;
@@ -36,27 +38,18 @@ body{
 .hearts span{
   position:absolute;
   bottom:-50px;
-  font-size:22px;
+  font-size:clamp(16px,4vw,22px);
   opacity:0.7;
   animation:float 10s linear infinite;
 }
 
 @keyframes float{
-  0%{
-    transform:translateY(0) scale(1);
-    opacity:0;
-  }
-
-  50%{
-    opacity:1;
-  }
-
-  100%{
-    transform:translateY(-110vh) scale(1.5);
-    opacity:0;
-  }
+  0%{transform:translateY(0) scale(1);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-110vh) scale(1.5);opacity:0;}
 }
 
+/* SCREENS */
 #start-screen,
 #final-screen,
 #choice-screen{
@@ -68,71 +61,72 @@ body{
   align-items:center;
   flex-direction:column;
   z-index:5000;
+  text-align:center;
+  padding:20px;
 }
 
 #choice-screen,
-#final-screen{
-  display:none;
-}
+#final-screen{display:none;}
 
-#start-screen h1,
-#final-screen h1,
-#choice-screen h1{
+/* HEADINGS */
+h1{
   color:#b30059;
-  font-size:42px;
+  font-size:clamp(24px,6vw,42px);
   text-align:center;
   margin-bottom:20px;
 }
 
+/* BUTTONS */
 .button-group{
   display:flex;
-  gap:20px;
+  gap:15px;
+  flex-wrap:wrap;
+  justify-content:center;
 }
 
 button{
-  padding:12px 24px;
+  padding:10px 18px;
   border:none;
   border-radius:12px;
   background:#d85c8c;
   color:white;
-  font-size:20px;
+  font-size:clamp(14px,4.5vw,20px);
   cursor:pointer;
   transition:0.3s;
 }
 
-button:hover{
-  transform:scale(1.05);
-}
+button:hover{transform:scale(1.05);}
 
-#no-btn{
-  background:#ff9bb8;
-}
+#no-btn{background:#ff9bb8;}
 
 #please-text{
   margin-top:20px;
   color:#b30059;
-  font-size:20px;
+  font-size:clamp(14px,4vw,20px);
   opacity:0;
   transition:0.3s;
+  text-align:center;
 }
 
+/* BANNER */
 .banner{
   position:absolute;
   top:20px;
   width:100%;
   text-align:center;
-  font-size:34px;
+  font-size:clamp(18px,5vw,34px);
   color:#b30059;
   font-weight:bold;
-  padding:15px 0;
+  padding:10px 0;
   background:linear-gradient(90deg,#fff,#ffd6e7,#fff);
   border-top:4px dashed #ff9fc2;
   border-bottom:4px dashed #ff9fc2;
 }
 
+/* CAKE */
 .cake{
   position:relative;
-  width:260px;
+  width:min(260px,70vw);
   height:250px;
   margin-top:120px;
   display:none;
@@ -144,14 +138,10 @@ button:hover{
   width:100%;
   border-radius:12px;
   background:#f7b6c8;
-  box-shadow:
-    inset 0 -10px #fff8f8,
-    0 0 20px rgba(255,182,193,0.6);
+  box-shadow:inset 0 -10px #fff8f8,0 0 20px rgba(255,182,193,0.6);
 }
 
-.bottom{
-  height:100px;
-}
+.bottom{height:100px;}
 
 .top{
   width:60%;
@@ -160,25 +150,20 @@ button:hover{
   bottom:100px;
 }
 
+/* CANDLES */
 .candle{
   position:absolute;
   width:12px;
   height:40px;
   top:-45px;
   border-radius:3px;
-  background:repeating-linear-gradient(
-    45deg,
-    #f77,
-    #f77 5px,
-    #fff 5px,
-    #fff 10px
-  );
+  background:repeating-linear-gradient(45deg,#f77,#f77 5px,#fff 5px,#fff 10px);
 }
 
-.top .candle:nth-child(1){ left:10%; }
-.top .candle:nth-child(2){ left:30%; }
-.top .candle:nth-child(3){ left:50%; }
-.top .candle:nth-child(4){ left:70%; }
+.top .candle:nth-child(1){left:10%;}
+.top .candle:nth-child(2){left:30%;}
+.top .candle:nth-child(3){left:50%;}
+.top .candle:nth-child(4){left:70%;}
 
 .flame{
   width:10px;
@@ -187,31 +172,21 @@ button:hover{
   position:absolute;
   top:-25px;
   left:1px;
-  background:radial-gradient(
-    ellipse at center,
-    #fff7a8 0%,
-    #ff8c42 80%
-  );
+  background:radial-gradient(ellipse at center,#fff7a8 0%,#ff8c42 80%);
   animation:flicker 0.2s infinite;
 }
 
 @keyframes flicker{
-  0%,100%{
-    transform:scale(1);
-    opacity:1;
-  }
-
-  50%{
-    transform:scale(1.2);
-    opacity:0.8;
-  }
+  0%,100%{transform:scale(1);opacity:1;}
+  50%{transform:scale(1.2);opacity:0.8;}
 }
 
+/* WISH TEXT */
 .wish-text{
   position:absolute;
   bottom:30px;
   color:#b30059;
-  font-size:28px;
+  font-size:clamp(16px,5vw,28px);
   font-weight:bold;
   cursor:pointer;
   animation:pop 1.5s infinite ease-in-out;
@@ -219,28 +194,20 @@ button:hover{
 }
 
 @keyframes pop{
-  0%,100%{
-    transform:scale(1);
-  }
-
-  50%{
-    transform:scale(1.08);
-  }
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.08);}
 }
 
+/* LETTER */
 .letter{
   position:fixed;
   top:50%;
   left:50%;
-  width:300px;
+  width:min(300px,85vw);
   height:180px;
   border-radius:12px;
   border:2px solid #d85c8c;
-  background:linear-gradient(
-    to bottom right,
-    #fff,
-    #ffe6f2
-  );
+  background:linear-gradient(to bottom right,#fff,#ffe6f2);
   transform:translate(-50%,-50%) scale(0);
   transition:transform 0.5s ease;
   box-shadow:0 10px 25px rgba(0,0,0,0.2);
@@ -267,21 +234,20 @@ button:hover{
   font-size:14px;
 }
 
-.letter.open{
-  transform:translate(-50%,-50%) scale(1);
-}
+.letter.open{transform:translate(-50%,-50%) scale(1);}
 
+/* PAPER */
 .paper{
   display:none;
   position:fixed;
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
-  width:360px;
+  width:min(360px,90vw);
   max-height:80vh;
   overflow-y:auto;
   background:white;
-  padding:20px;
+  padding:16px;
   border-radius:12px;
   border:2px solid #d85c8c;
   color:#b30059;
@@ -289,15 +255,12 @@ button:hover{
   white-space:pre-line;
   box-shadow:0 5px 15px rgba(0,0,0,0.2);
   z-index:2000;
+  font-size:clamp(14px,4vw,16px);
 }
 
-.paper.show{
-  display:block;
-}
+.paper.show{display:block;}
 
-.close-btn{
-  margin-top:20px;
-}
+.close-btn{margin-top:20px;}
 
 </style>
 </head>
@@ -313,53 +276,26 @@ button:hover{
 </div>
 
 <div id="start-screen">
-
-  <h1>I am sorry BILAL 🤍</h1>
+  <h1>I am sorry Bilal 🤍</h1>
 
   <div class="button-group">
-
-    <button onclick="startExperience()">
-      Yes
-    </button>
-
-    <button id="no-btn" onclick="shrinkNoButton()">
-      No
-    </button>
-
+    <button onclick="startExperience()">Yes</button>
+    <button id="no-btn" onclick="shrinkNoButton()">No</button>
   </div>
 
-  <div id="please-text">
-    I need a yes pleaseease 🥺
-  </div>
-
+  <div id="please-text">I need a yes please 🥺</div>
 </div>
 
-<div class="banner">
-  I'm Sorry, My Love 🤍
-</div>
+<div class="banner">I'm Sorry, My Love 🤍</div>
 
 <div class="cake" id="cake">
-
   <div class="tier bottom"></div>
 
   <div class="tier top">
-
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
-
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
-
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
-
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
-
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
   </div>
 </div>
 
@@ -370,31 +306,17 @@ button:hover{
 <div class="letter" id="letter"></div>
 
 <div class="paper" id="paper">
-
-<div id="typed-message"></div>
-
-<button class="close-btn" onclick="closeLetter()">
-Close
-</button>
-
+  <div id="typed-message"></div>
+  <button class="close-btn" onclick="closeLetter()">Close</button>
 </div>
 
 <div id="choice-screen">
-
   <h1>What now? 🤍</h1>
 
   <div class="button-group">
-
-    <button onclick="readAgain()">
-      Read Again
-    </button>
-
-    <button onclick="exitMessage()">
-      Exit
-    </button>
-
+    <button onclick="readAgain()">Read Again</button>
+    <button onclick="exitMessage()">Exit</button>
   </div>
-
 </div>
 
 <div id="final-screen">
@@ -403,194 +325,114 @@ Close
 
 <script>
 
-const flames =
-document.querySelectorAll('.flame');
-
-const letter =
-document.getElementById('letter');
-
-const paper =
-document.getElementById('paper');
-
-const typedMessage =
-document.getElementById('typed-message');
-
-const cake =
-document.getElementById('cake');
-
-const wishText =
-document.getElementById('wish-text');
-
-const noBtn =
-document.getElementById('no-btn');
-
-const pleaseText =
-document.getElementById('please-text');
+const flames = document.querySelectorAll('.flame');
+const letter = document.getElementById('letter');
+const paper = document.getElementById('paper');
+const typedMessage = document.getElementById('typed-message');
+const cake = document.getElementById('cake');
+const wishText = document.getElementById('wish-text');
+const noBtn = document.getElementById('no-btn');
+const pleaseText = document.getElementById('please-text');
 
 let noClicks = 0;
-
 let blown = false;
 
 const message =
 `Hey love, i'm really sorry.
 
-I never want to be the reason you feel hurt or upset. You mean so much to me, and sometimes my emotions or mistakes get ahead of my heart, but please know my heart is always with you and i am really really sorry.
+I never want to be the reason you feel hurt or upset. You mean so much to me, and sometimes my emotions or mistakes get ahead of my heart, but please know my heart is always with you.
 
 Thank you for loving me even on my difficult days. I promise I'll do better, because you are too precious to me.
 
-Come back and let me make it up to you, pretty please? 🤍`;
+Come back and let me make it up to you 🤍`;
 
 function shrinkNoButton(){
-
   noClicks++;
-
   pleaseText.style.opacity = "1";
 
   let scale = 1 - (noClicks * 0.2);
 
   if(scale > 0){
-
-    noBtn.style.transform =
-    `scale(${scale})`;
+    noBtn.style.transform = `scale(${scale})`;
   }
 
   if(noClicks >= 4){
-
     noBtn.style.display = "none";
-
-    pleaseText.innerHTML =
-    "yayyy thank you 🤍";
+    pleaseText.innerHTML = "yayyy thank you 🤍";
   }
 }
 
 function startExperience(){
-
-  document.getElementById('start-screen')
-  .style.display = 'none';
-
+  document.getElementById('start-screen').style.display = 'none';
   cake.style.display = "block";
-
   wishText.style.display = "block";
-
   startMicBlowDetection();
 }
 
 function blowOutCandles(){
-
   if(blown) return;
-
   blown = true;
-
-  flames.forEach(flame => {
-    flame.style.display = 'none';
-  });
-
+  flames.forEach(f => f.style.display = 'none');
   letter.classList.add('open');
 }
 
 letter.addEventListener('click', () => {
-
   typedMessage.innerHTML = '';
-
   paper.classList.add('show');
 
-  let index = 0;
-
-  function typeWriter(){
-
-    if(index < message.length){
-
-      typedMessage.innerHTML +=
-      message.charAt(index);
-
-      index++;
-
-      setTimeout(typeWriter,20);
+  let i = 0;
+  function type(){
+    if(i < message.length){
+      typedMessage.innerHTML += message.charAt(i++);
+      setTimeout(type,20);
     }
   }
-
-  typeWriter();
+  type();
 });
 
 function closeLetter(){
-
   paper.classList.remove('show');
-
   letter.classList.remove('open');
-
-  document.getElementById('choice-screen')
-  .style.display = 'flex';
+  document.getElementById('choice-screen').style.display = 'flex';
 }
 
 function readAgain(){
-
-  document.getElementById('choice-screen')
-  .style.display = 'none';
-
+  document.getElementById('choice-screen').style.display = 'none';
   letter.classList.add('open');
 }
 
 function exitMessage(){
-
-  document.getElementById('choice-screen')
-  .style.display = 'none';
-
-  document.getElementById('final-screen')
-  .style.display = 'flex';
+  document.getElementById('choice-screen').style.display = 'none';
+  document.getElementById('final-screen').style.display = 'flex';
 }
 
 async function startMicBlowDetection(){
-
   try{
-
-    const stream =
-    await navigator.mediaDevices.getUserMedia({
-      audio:true
-    });
-
-    const audioContext =
-    new(window.AudioContext ||
-    window.webkitAudioContext)();
-
-    const microphone =
-    audioContext.createMediaStreamSource(stream);
-
-    const analyser =
-    audioContext.createAnalyser();
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const mic = audioContext.createMediaStreamSource(stream);
+    const analyser = audioContext.createAnalyser();
 
     analyser.fftSize = 256;
+    mic.connect(analyser);
 
-    microphone.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
 
-    const dataArray =
-    new Uint8Array(analyser.frequencyBinCount);
+    function detect(){
+      analyser.getByteFrequencyData(data);
 
-    function detectBlow(){
+      let vol = 0;
+      for(let i=0;i<data.length;i++) vol += data[i];
+      vol /= data.length;
 
-      analyser.getByteFrequencyData(dataArray);
+      if(vol > 18 && !blown) blowOutCandles();
 
-      let volume = 0;
-
-      for(let i=0;i<dataArray.length;i++){
-
-        volume += dataArray[i];
-      }
-
-      volume = volume / dataArray.length;
-
-      if(volume > 18 && !blown){
-
-        blowOutCandles();
-      }
-
-      requestAnimationFrame(detectBlow);
+      requestAnimationFrame(detect);
     }
 
-    detectBlow();
-
-  }catch(err){
-
-    console.log(err);
+    detect();
+  }catch(e){
+    console.log(e);
   }
 }
 
